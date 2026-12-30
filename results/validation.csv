@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,"Normal input (practice row T08: reset=0 enable=1 a=1 b=1)",out=1,out=1,PASS,results/simulation-log.txt
+T02,"Missing input (synthetic X01: enable empty)",row rejected,row rejected,PASS,results/check-synthetic-missing.txt
+T03,"Constraint violation (synthetic: input_b changes 2 ns after rising edge)",out stays 0 until next rising edge,out stayed 0 then became 1,PASS,results/timing-log.txt

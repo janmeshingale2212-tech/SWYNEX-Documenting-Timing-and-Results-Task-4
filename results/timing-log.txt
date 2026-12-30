@@ -1,0 +1,8 @@
+VCD info: dumpfile results/timing.vcd opened for output.
+t=18 ns late change, before next edge: expected=0 observed=0 PASS
+t=26 ns late change, after next edge: expected=1 observed=1 PASS
+t=46 ns short pulse between edges: expected=0 observed=0 PASS
+t=58 ns reset raised, before edge: expected=1 observed=1 PASS
+t=66 ns reset raised, after edge: expected=0 observed=0 PASS
+Timing errors=0
+tb/tb_timing.v:33: $finish called at 66 (1ns)
