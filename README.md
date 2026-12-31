@@ -13,7 +13,7 @@ Run from this folder:
 1. data/practice-data.csv (16 rows) is checked by scripts/check_inputs.py.
 2. tb/tb_controller.v applies each row to rtl/controller.v and compares out with expected_output.
 3. tb/tb_timing.v runs extra synthetic timing cases.
-4. 4. Logs and VCD files go to results/. The waveform screenshots were taken separately in EPWave.
+4. Logs and VCD files go to results/. The waveform screenshots were taken separately in EPWave.
 
 ## Timing assumptions
 | Item | Assumption |
