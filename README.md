@@ -1,4 +1,3 @@
-# SWYNEX-Documenting-Timing-and-Results-Task-4
 # Task 4: Document timing and results (simulation report)
 
 ## Summary
