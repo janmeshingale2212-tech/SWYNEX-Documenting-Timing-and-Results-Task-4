@@ -4,8 +4,7 @@
 The controller from Task 1 gives out = 1 only when reset is 0 and enable, input_a and input_b are all 1. All 16 practice rows matched (Errors=0). The 5 synthetic timing checks also matched. This is a functional simulation only, not timing signoff.
 
 ## Tools and setup
-Icarus Verilog 12.0, Python 3 and matplotlib (for the waveform images).
-
+Icarus Verilog 12.0 and Python 3. Waveforms are EPWave screenshots from EDA Playground.
 Run from this folder:
 
     sh run.sh
@@ -14,7 +13,7 @@ Run from this folder:
 1. data/practice-data.csv (16 rows) is checked by scripts/check_inputs.py.
 2. tb/tb_controller.v applies each row to rtl/controller.v and compares out with expected_output.
 3. tb/tb_timing.v runs extra synthetic timing cases.
-4. Logs and VCD files go to results/, and scripts/plot_vcd.py draws the waveforms from the VCD files.
+4. 4. Logs and VCD files go to results/. The waveform screenshots were taken separately in EPWave.
 
 ## Timing assumptions
 | Item | Assumption |
@@ -31,7 +30,7 @@ The practice data has no clock or reset information, so these are design choices
 ## Functional results
 Row Tnn is applied at (10 x nn) ns and sampled 5 ns later. T08 is sampled at 85 ns and is the only row where out = 1. Total=16 Errors=0 (results/simulation-log.txt).
 
-![Practice data waveform](results/waveform-functional.png)
+![Practice data waveform](results/Task%204%20EP%20Wave%20run%201%20.png)
 
 ## Timing cases (synthetic)
 | Case | Time | Expected | Observed |
@@ -44,13 +43,13 @@ Row Tnn is applied at (10 x nn) ns and sampled 5 ns later. T08 is sampled at 85 
 
 These show that a late change or a short pulse has no effect until a rising edge samples it.
 
-![Timing waveform](results/waveform-timing.png)
+![Timing waveform](results/Task%204%20EP%20Wave%20run%202.png)
 
 ## Validation
 See results/validation.csv. Besides the three cases there, a non-binary value (input_a = 2) is also rejected (results/check-synthetic-invalid.txt). Files in data/ named synthetic-* are made-up test data.
 
 ## Changes from Task 1
-The RTL and input checker are unchanged. The testbench now reads from data/ and writes to results/. Added tb_timing.v, plot_vcd.py and run.sh.
+The RTL and input checker are unchanged. The testbench now reads from data/ and writes to results/. Added tb_timing.v and run.sh.
 
 ## Limitations
 - Setup time, hold time, propagation delay and metastability are not checked.
